@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mgo-cbp:255b3c35-cbf8-4fb1-9796-b4f7a6bfb9a8",
+    "label": "audit log encryption private key",
+    "purpose": "Encrypting and decrypting selected PII fields before they are written to or read from the audit log.",
+    "specs": {
+      "type": "private-key",
+      "encryption": "X25519",
+      "length": "256-bit",
+      "format": "base64",
+      "generator": "app/Console/Commands/GenerateBoxKeypair.php"
+    },
+    "default_path": ".env",
+    "tags": []
+  },
+  {
+    "id": "mgo-cbp:5637fa8e-edc3-4da0-8d6a-65461f9508ec",
+    "label": "audit log encryption public key",
+    "purpose": "Encrypting selected PII fields before they are written to the audit log.",
+    "specs": {
+      "type": "public-key",
+      "encryption": "X25519",
+      "length": "256-bit",
+      "format": "base64",
+      "generator": "app/Console/Commands/GenerateBoxKeypair.php"
+    },
+    "default_path": ".env",
+    "tags": []
+  },
+  {
+    "id": "mgo-cbp:31e5a4b2-9a7c-43c9-a1da-b6342ceee935",
+    "label": "general application key",
+    "purpose": "Providing a root secret for the Laravel application used to derive cryptographic keys for encrypting and decrypting sensitive data, for instance a client secret.",
+    "specs": {
+      "type": "secret-key",
+      "encryption": "AES",
+      "length": "256-bit",
+      "format": "base64",
+      "generator": "php artisan key:generate"
+    },
+    "default_path": ".env",
+    "tags": []
+  }
+]

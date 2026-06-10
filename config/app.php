@@ -130,5 +130,7 @@ return [
 
 
     'skip_authentication' => env('SKIP_AUTHENTICATION', false),
+    'skip_authentication_email' => env('SKIP_AUTHENTICATION_EMAIL', 'test@example.com'),
+
     'default_pagination_size' => env('DEFAULT_PAGINATION_SIZE', 25),
 ];

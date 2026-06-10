@@ -11,17 +11,12 @@ runs:
 
         BRANCH="${{ github.head_ref }}"
 
-        if [[ "$BRANCH" != feature/* && "$BRANCH" != release/* ]]; then
-          echo "PR description validation is only allowed on feature/ or release/ branches."
-          exit 1
-        fi
-
         echo "DEFAULT_TEMPLATE_PATH=.github/pull_request_template.md" >> "$GITHUB_ENV"
 
-        if [[ "$BRANCH" == feature/* ]]; then
-          echo "TEMPLATE_PATH=.github/PULL_REQUEST_TEMPLATE/feature_template.md" >> "$GITHUB_ENV"
-        elif [[ "$BRANCH" == release/* ]]; then
+        if [[ "$BRANCH" == release/* ]]; then
           echo "TEMPLATE_PATH=.github/PULL_REQUEST_TEMPLATE/release_template.md" >> "$GITHUB_ENV"
+        else
+          echo "TEMPLATE_PATH=.github/PULL_REQUEST_TEMPLATE/change_template.md" >> "$GITHUB_ENV"
         fi
 
     - name: Fetch branch-specific PR template

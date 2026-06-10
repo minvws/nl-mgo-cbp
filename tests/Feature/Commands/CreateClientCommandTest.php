@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Commands;
 
+use App\Enums\TokenEndpointAuthMethod;
 use App\Models\Client;
 use App\Models\Organisation;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -33,6 +34,7 @@ class CreateClientCommandTest extends TestCase
             'organisation_id' => $organisation->id,
             'redirect_uris' => '["' . $redirectUri . '"]',
             'active' => true,
+            'client_secret' => null,
         ]);
     }
 
@@ -43,6 +45,7 @@ class CreateClientCommandTest extends TestCase
         $command = $this->generateCommand(
             (string) $organisation->id,
             [$redirectUri],
+            null,
             null,
             true,
         );
@@ -55,6 +58,7 @@ class CreateClientCommandTest extends TestCase
             'organisation_id' => $organisation->id,
             'redirect_uris' => '["' . $redirectUri . '"]',
             'active' => false,
+            'client_secret' => null,
         ]);
     }
 
@@ -78,6 +82,7 @@ class CreateClientCommandTest extends TestCase
             'organisation_id' => $organisation->id,
             'redirect_uris' => '["' . $redirectUri . '"]',
             'active' => true,
+            'client_secret' => null,
         ]);
     }
 
@@ -111,6 +116,37 @@ class CreateClientCommandTest extends TestCase
         $this->artisan($command);
     }
 
+    public function testHandleCreatesClientWithGivenClientSecretWhenProvided(): void
+    {
+        $organisation = Organisation::factory()->createOne();
+        $redirectUri = fake()->url();
+        $clientId = fake()->uuid();
+        $clientSecret = fake()->uuid();
+        $command = $this->generateCommand(
+            (string) $organisation->id,
+            [$redirectUri],
+            $clientId,
+            $clientSecret,
+        );
+
+        $this->artisan($command)
+            ->expectsOutput('Client created: ' . $clientId)
+            ->assertSuccessful();
+
+        $this->assertTrue(
+            Client::query()
+                ->where([
+                    'id' => $clientId,
+                    'organisation_id' => $organisation->id,
+                    'redirect_uris' => '["' . $redirectUri . '"]',
+                    'token_endpoint_auth_method' => TokenEndpointAuthMethod::CLIENT_SECRET,
+                    'active' => true,
+                ])
+                ->whereNotNull('client_secret')
+                ->exists(),
+        );
+    }
+
     public function testHandleFailsWhenRequiredArgumentsAreMissing(): void
     {
         $redirectUri = fake()->url();
@@ -142,15 +178,17 @@ class CreateClientCommandTest extends TestCase
         ?string $organisationId = null,
         ?array $redirectUris = null,
         ?string $clientId = null,
+        ?string $clientSecret = null,
         bool $inactive = false,
     ): string {
-        $command = 'client:create%s%s%s%s';
+        $command = 'client:create%s%s%s%s%s';
 
         return sprintf(
             $command,
             $organisationId ? ' ' . $organisationId : '',
             $redirectUris ? ' ' . implode(',', $redirectUris) : '',
             $clientId ? ' --client_id=' . $clientId : '',
+            $clientSecret ? ' --client_secret=' . $clientSecret : '',
             $inactive ? ' --inactive' : '',
         );
     }

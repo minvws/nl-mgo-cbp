@@ -5,6 +5,14 @@
 	],
 	"service": "app",
 	"workspaceFolder": "/var/www/html",
+	"remoteUser": "sail",
+	"mounts": [
+		"source=${localEnv:HOME}${localEnv:USERPROFILE}/.gnupg,target=/home/sail/.gnupg,type=bind"
+	],
+	"features": {
+		"ghcr.io/devcontainers-extra/features/pre-commit:2": {}
+	},
+	"postCreateCommand": "pre-commit install",
 	"customizations": {
 		"vscode": {
 			"extensions": [
@@ -20,6 +28,5 @@
 			],
 			"settings": {}
 		}
-	},
-	"remoteUser": "sail"
+	}
 }

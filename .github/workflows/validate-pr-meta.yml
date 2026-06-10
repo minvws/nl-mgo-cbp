@@ -24,5 +24,4 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Validate PR Description (Template)
-        if: ${{ startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'release/') }}
         uses: ./.github/actions/validate-pr-description

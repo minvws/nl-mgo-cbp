@@ -35,7 +35,37 @@ class UserService
     /**
      * @param array<int, Role> $roles
      */
-    public function createUser(string $name, string $email, array $roles = [Role::User], ?string $registrationToken = null): User
+    public function createUser(
+        string $name,
+        string $email,
+        array $roles = [Role::User],
+        ?string $registrationToken = null,
+    ): User
+    {
+        $registrationToken = $registrationToken ?? Str::random(32);
+
+        $user = $this->createUserWithoutRegistrationNotification(
+            name: $name,
+            email: $email,
+            roles: $roles,
+            registrationToken: $registrationToken,
+        );
+
+        $registerUrl = $this->generateRegistrationUrl($registrationToken);
+        $user->notify(new UserRegistered($registerUrl));
+
+        return $user;
+    }
+
+    /**
+     * @param array<int, Role> $roles
+     */
+    public function createUserWithoutRegistrationNotification(
+        string $name,
+        string $email,
+        array $roles = [Role::User],
+        ?string $registrationToken = null,
+    ): User
     {
         $registrationToken = $registrationToken ?? Str::random(32);
 
@@ -57,9 +87,6 @@ class UserService
             $user->attachRole($role);
         }
         $user->save();
-
-        $registerUrl = $this->generateRegistrationUrl($registrationToken);
-        $user->notify(new UserRegistered($registerUrl));
 
         return $user;
     }

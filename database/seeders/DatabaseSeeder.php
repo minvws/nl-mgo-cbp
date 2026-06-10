@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
         $organisationId = env('DEFAULT_ORGANISATION_ID', Str::uuid());
         $organisation = Organisation::factory()
             ->state(['id' => $organisationId])
-            ->createOne();
+            ->createOneQuietly();
 
         Client::factory([
             'redirect_uris' => [

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Contracts\Auditable;
+use App\Enums\EventToAudit;
+use App\Support\Audit\IsAudited;
 use Database\Factories\OrganisationFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
@@ -33,13 +36,36 @@ use Illuminate\Support\Carbon;
  *
  * @mixin Eloquent
  */
-class Organisation extends Model
+class Organisation extends Model implements Auditable
 {
     /** @use HasFactory<OrganisationFactory> */
     use HasFactory;
     use HasUuids;
+    use IsAudited;
 
-    protected $fillable = [ //phpcs:ignore
+    protected int $segment = 100;
+
+    /** @var array<string> */
+    protected array $audited = [
+        'name',
+        'coc_number',
+        'notes',
+    ];
+
+    /** @var array<string> */
+    protected array $auditedEncrypted = [
+        'main_contact_email',
+        'main_contact_name',
+    ];
+
+    /** @var array<EventToAudit> */
+    protected array $eventsToAudit = [
+        EventToAudit::DELETED,
+        EventToAudit::CREATED,
+        EventToAudit::UPDATED,
+    ];
+
+    protected $fillable = [
         'id',
         'main_contact_email',
         'main_contact_name',

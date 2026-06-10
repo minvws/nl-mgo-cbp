@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Support\Audit\AuditLogModel;
 use Monolog\Formatter\LineFormatter;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
@@ -153,4 +154,5 @@ return [
 
     ],
 
+    'auditlog_model' => env('AUDIT_MODEL', AuditLogModel::class),
 ];

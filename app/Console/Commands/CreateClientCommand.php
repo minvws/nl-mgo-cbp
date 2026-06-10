@@ -20,10 +20,11 @@ use function sprintf;
 class CreateClientCommand extends Command
 {
     protected $signature = 'client:create
-        {organisation_id : The organisation\'s ID this client belongs to}
-        {redirect_uris :   One or more URI\'s to redirect to after authentication (comma-separated)}
-        {--client_id= :    Provide a specific UUID to use as primary key for this client}
-        {--inactive :      Mark this client inactive (default is active)}';
+        {organisation_id :  The organisation\'s ID this client belongs to}
+        {redirect_uris :    One or more URI\'s to redirect to after authentication (comma-separated)}
+        {--client_id= :     Provide a specific UUID to use as primary key for this client}
+        {--client_secret= : Provide a specific secret to use as a means of authentication of this client. The `token_endpoint_auth_method` will automatically be set to "client_secret_post" if a secret is provided}
+        {--inactive :       Mark this client inactive (default is active)}';
 
     protected $description = 'Creates a new client with the given attributes';
 
@@ -44,6 +45,9 @@ class CreateClientCommand extends Command
             return SymfonyCommand::FAILURE;
         }
 
+        $clientSecret = $this->option('client_secret');
+        Assert::nullOrString($clientSecret);
+
         $clientAttributes = [
             'organisation_id' => $organisationId,
             'redirect_uris' => $redirectUris,
@@ -53,6 +57,11 @@ class CreateClientCommand extends Command
 
         if ($clientId) {
             $clientAttributes['id'] = $clientId;
+        }
+
+        if ($clientSecret) {
+            $clientAttributes['client_secret'] = $clientSecret;
+            $clientAttributes['token_endpoint_auth_method'] = TokenEndpointAuthMethod::CLIENT_SECRET;
         }
 
         try {

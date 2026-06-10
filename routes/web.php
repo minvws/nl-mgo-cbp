@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\NewPasswordController;
@@ -17,6 +18,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureUserIsAuthorizedToUseApp;
 use App\Http\Middleware\Requires2FA;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/health', [HealthController::class, 'index'])
+    ->name('health');
+
 
 Route::middleware('guest')->group(static function (): void {
     // redirect to dashboard when on root page

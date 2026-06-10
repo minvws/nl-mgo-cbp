@@ -34,9 +34,9 @@ jobs:
           fetch-depth: 0
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "18"
+          node-version: "24"
           cache: "npm"
           registry-url: "https://npm.pkg.github.com"
           cache-dependency-path: "**/package-lock.json"
@@ -90,6 +90,9 @@ jobs:
 
       - name: Phpmd
         run: composer phpmd
+      
+      - name: Check audit-log docs
+        run: php artisan audit:list-codes --ci
 
       - name: Phpunit
         run: composer test-ci

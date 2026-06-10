@@ -107,9 +107,14 @@ of your Laravel application's Docker containers.
 Inside that container you can now run `composer install`.
 
 
+## Audit logging
+
+See [docs/AUDIT_LOGGING.md](docs/AUDIT_LOGGING.md) for details on how to enable audit logging for models.
+
 ## Default configuration
 
 ### Cache driver
+
 When you first install the project the default cache driver is set to `file` instead of `database`. After your first
 install you can switch this in the `.env` by changing the `CACHE_STORE` variable. The `file` driver is not recommended
 for production environments.
@@ -155,6 +160,22 @@ After this change you can view the emails by browsing to [http://localhost:8025]
 
 If you encounter any issues or have suggestions for improvements, please feel free to open an issue or submit a pull
 request on the GitHub repository of this package.
+
+### Commit Guidelines
+
+This project follows the
+**[Conventional Commits](https://www.conventionalcommits.org/)** specification
+for commit messages. To help enforce this, a
+**[pre-commit](https://pre-commit.com/)** configuration is included that can
+validate your commit messages.
+
+To enable the commit message validation hook, run:
+
+```bash
+pre-commit install --install-hooks
+```
+
+**Note:** Pre-commit is already preconfigured in the devcontainer.
 
 ## License
 

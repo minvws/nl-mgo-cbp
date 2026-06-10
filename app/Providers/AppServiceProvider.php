@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Contracts\AuditLogger;
 use App\Http\Controllers\ClientController;
 use App\Models\User;
 use App\Policies\UserPolicy;
 use App\Services\ClientChangeNotifier;
 use App\Services\ClientSecret\ClientSecretGeneratorInterface;
 use App\Services\ClientSecret\UuidClientSecretGenerator;
+use App\Support\Audit\ModelAuditLogger;
 use App\Support\ExceptionRenderer;
 use App\Support\Str\Initials;
 use Barryvdh\Debugbar\Facades\Debugbar;
@@ -47,6 +49,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(ClientSecretGeneratorInterface::class, UuidClientSecretGenerator::class);
+        $this->app->bind(AuditLogger::class, ModelAuditLogger::class);
+
         /**
          * @var Initials $initials
          */
@@ -112,13 +116,18 @@ class AppServiceProvider extends ServiceProvider
         }
         // @codeCoverageIgnoreEnd
 
-        if ($this->app->environment('local') === true && config('app.skip_authentication') === true) {
+        if ($this->app->environment(['local', 'testing']) && config('app.skip_authentication')) {
+            $email = config('app.skip_authentication_email');
+
             try {
-                $user = User::where('email', 'test@example.com')->firstOrFail(); // @phpstan-ignore-line
+                $user = User::where('email', $email)->firstOrFail(); // @phpstan-ignore-line
                 Auth::loginUsingId($user->id);
             } catch (Throwable) {
-                // This is just to make sure we don't crash the application if we can't find user with email "test@example.com" for some reason
-                Log::warning('Skipping authentication failed: no user found. Please create a user with email "test@example.com".');
+                // This is just to make sure we don't crash the application if the user cannot be found
+                Log::warning(
+                    'Skipping authentication failed: no user found. Please create a user with email "{email}".',
+                    ['email' => $email],
+                );
             }
         }
 

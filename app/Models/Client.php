@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Contracts\Auditable;
+use App\Enums\EventToAudit;
 use App\Enums\TokenEndpointAuthMethod;
 use App\Observers\ClientObserver;
+use App\Support\Audit\IsAudited;
 use Database\Factories\ClientFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -22,12 +25,14 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|Client select($columns = ['*'])
  * @method static Builder<static>|Client whereActive($value)
  * @method static Builder<static>|Client whereCreatedAt($value)
+ * @method static Builder<static>|Client whereFqdn($value)
  * @method static Builder<static>|Client whereId($value)
  * @method static Builder<static>|Client whereOrganisationId($value)
  * @method static Builder<static>|Client whereRedirectUris($value)
  * @method static Builder<static>|Client whereUpdatedAt($value)
  * @property string $id
  * @property string $organisation_id
+ * @property string $fqdn
  * @property array $redirect_uris
  * @property string|null $client_secret
  * @property TokenEndpointAuthMethod $token_endpoint_auth_method
@@ -40,11 +45,35 @@ use Illuminate\Support\Carbon;
  */
 
 #[ObservedBy([ClientObserver::class])]
-class Client extends Model
+class Client extends Model implements Auditable
 {
     /** @use HasFactory<ClientFactory> */
     use HasFactory;
     use HasUuids;
+    use IsAudited;
+
+    protected int $segment = 101;
+
+    /** @var array<string> */
+    protected array $audited = [
+        'id',
+        'organisation_id',
+        'redirect_uris',
+        'active',
+    ];
+
+    /** @var array<string> */
+    protected array $auditedEncrypted = [
+        'client_secret',
+    ];
+
+    /** @var array<EventToAudit> */
+    protected array $eventsToAudit = [
+        EventToAudit::CREATED,
+        EventToAudit::UPDATED,
+        EventToAudit::DELETED,
+        EventToAudit::RETRIEVED,
+    ];
 
     protected $fillable = [ //phpcs:ignore
         'id',

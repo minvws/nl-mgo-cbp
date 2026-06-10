@@ -14,7 +14,7 @@ class HealthControllerTest extends TestCase
 
     public function testHealthEndpointReturnsCorrectStructure(): void
     {
-        $response = $this->getJson('/api/health');
+        $response = $this->getJson('/health');
 
         $response->assertOk();
         $response->assertJsonStructure([
@@ -34,7 +34,7 @@ class HealthControllerTest extends TestCase
         $mockService->method('isHealthy')->willReturn(true);
         $this->app->instance(DatabaseHealthService::class, $mockService);
 
-        $response = $this->getJson('/api/health');
+        $response = $this->getJson('/health');
 
         $response->assertOk()
             ->assertJson([
@@ -51,7 +51,7 @@ class HealthControllerTest extends TestCase
         $mockService->method('isHealthy')->willReturn(false);
         $this->app->instance(DatabaseHealthService::class, $mockService);
 
-        $response = $this->getJson('/api/health');
+        $response = $this->getJson('/health');
 
         $response->assertServiceUnavailable()
             ->assertJson([

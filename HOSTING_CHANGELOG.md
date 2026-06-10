@@ -13,9 +13,25 @@ Bij een installatie op een nieuwe omgeving zullen de volgende stappen altijd uit
 
 ## Changelog per Tag
 
-### Next release
+### Future release
+
+Added:
+
+- Audit logging key generation command: `php artisan audit:box-keypair [--for=dblog|syslog]`
+  - Generates sodium crypto_box keypairs for encrypted audit logging.
+  - Outputs environment variables: `AUDIT_DBLOG_THEIR_PUB_KEY` and `AUDIT_DBLOG_OUR_PRIV_KEY` for dblog (default), or `AUDIT_SYSLOG_THEIR_PUB_KEY` and `AUDIT_SYSLOG_OUR_PRIV_KEY` for syslog.
+  - Run this command to generate unique keys for each environment and add them to `.env` to enable encrypted PII logging in audit logs.
 
 ...
+
+### [0.7.0]
+
+    - Decided to configure audit logging in a future release.
+    - Audit logging is disabled by default (`AUDIT_DBLOG_ENABLED=false`) so no additional actions needed
+
+### [0.6.1]
+
+    - No additional actions needed
 
 ### [0.6.0]
 

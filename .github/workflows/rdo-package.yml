@@ -18,9 +18,9 @@ jobs:
         run: echo "PACKAGE_FILE_NAME=`basename $GITHUB_REPOSITORY -private`" >> $GITHUB_ENV
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
           registry-url: "https://npm.pkg.github.com"
           cache-dependency-path: "**/package-lock.json"
@@ -32,17 +32,13 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.REPO_READ_ONLY_TOKEN }}
           APP_ENV: "production"
-
-      - name: Install PHP
-        uses: shivammathur/setup-php@master
+      
+      - name: Install dependencies
+        uses: minvws/action-php-composer-install@v1
         with:
           php-version: 8.3
-
-      - name: Composer install
-        env:
-          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.REPO_READ_ONLY_TOKEN }}"}}'
-        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist --no-dev
-
+          composer-auth-token: ${{ secrets.REPO_READ_ONLY_TOKEN }}
+      
       - name: Prepare Storage Directories
         run: |
           mkdir -p storage/framework/{sessions,views,cache}

@@ -72,7 +72,7 @@ class ClientController extends Controller
 
     public function create(): View
     {
-        $organisations = Organisation::all();
+        $organisations = Organisation::query()->select(['id', 'name'])->orderBy('name', 'asc')->get();
 
         return view('clients.create')->with('organisations', $organisations);
     }

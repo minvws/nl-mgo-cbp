@@ -8,20 +8,24 @@ use App\Models\User;
 use App\Providers\AppServiceProvider;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 use function config;
 
 class AppServiceProviderTest extends TestCase
 {
-    public function testAutoLoginWhenInLocalEnvironmentWithSkipAuthentication(): void
+    #[DataProvider('autoLoginEnvironmentProvider')]
+    public function testAutoLoginWhenInAllowedEnvironmentWithSkipAuthentication(string $environment): void
     {
+        $email = config("app.skip_authentication_email");
+
         $user = User::factory()->create([
-            'email' => 'test@example.com',
+            'email' => $email,
         ]);
 
-        $this->app->detectEnvironment(function () {
-            return 'local';
+        $this->app->detectEnvironment(function () use ($environment) {
+            return $environment;
         });
 
         $this->app->runningInConsole(function () {
@@ -36,12 +40,16 @@ class AppServiceProviderTest extends TestCase
         $this->assertEquals($user->id, Auth::id());
     }
 
-    public function testNoAutoLoginWhenNotInLocalEnvironment(): void
+    public function testNoAutoLoginWhenNotDisallowedEnvironment(): void
     {
-        User::factory()->create();
+        $email = config("app.skip_authentication_email");
+
+        User::factory()->create([
+            'email' => $email,
+        ]);
 
         $this->app->detectEnvironment(function () {
-            return 'testing';
+            return 'production';
         });
         Config::set('app.skip_authentication', true);
 
@@ -51,12 +59,13 @@ class AppServiceProviderTest extends TestCase
         $this->assertNull(Auth::id());
     }
 
-    public function testNoAutoLoginWhenSkipAuthenticationIsFalse(): void
+    #[DataProvider('autoLoginEnvironmentProvider')]
+    public function testNoAutoLoginWhenSkipAuthenticationIsFalse(string $environment): void
     {
         User::factory()->create();
 
-        $this->app->detectEnvironment(function () {
-            return 'local';
+        $this->app->detectEnvironment(function () use ($environment) {
+            return $environment;
         });
         Config::set('app.skip_authentication', false);
 
@@ -66,7 +75,8 @@ class AppServiceProviderTest extends TestCase
         $this->assertNull(Auth::id());
     }
 
-    public function testAutoLoginCatchBlock(): void
+    #[DataProvider('autoLoginEnvironmentProvider')]
+    public function testAutoLoginCatchBlock(string $environment): void
     {
         config(['app.skip_authentication' => true]);
         $this->app['env'] = 'local';
@@ -76,5 +86,13 @@ class AppServiceProviderTest extends TestCase
         $provider->boot();
 
         $this->assertFalse(Auth::check());
+    }
+
+    public static function autoLoginEnvironmentProvider(): array
+    {
+        return [
+            'local environment' => ['local'],
+            'testing environment' => ['testing'],
+        ];
     }
 }
