@@ -7,33 +7,23 @@ namespace App\Support;
 use Exception;
 use Illuminate\Foundation\Exceptions\Renderer\Renderer;
 use Illuminate\Foundation\Vite;
+use LogicException;
 
 use function app;
-use function collect;
-use function csp_nonce;
 use function file_get_contents;
 use function is_file;
+use function is_string;
 use function sprintf;
 
 class ExceptionRenderer extends Renderer
 {
     public static function css(): string
     {
-        $cspNonce = csp_nonce();
-
-        return collect([
-            ['styles.css', ['nonce' => $cspNonce]],
-            ['light-mode.css', ['nonce' => $cspNonce, 'data-theme' => 'light']],
-            ['dark-mode.css', ['nonce' => $cspNonce, 'data-theme' => 'dark']],
-        ])->map(static function ($fileAndAttributes) {
-            [$filename, $attributes] = $fileAndAttributes;
-
-            $stringAttributes = collect($attributes)
-                ->map(static fn($value, $attribute) => sprintf('%s="%s"', $attribute, $value))
-                ->implode(' ');
-
-            return sprintf('<style %s>%s</style>', $stringAttributes, file_get_contents(self::DIST . $filename));
-        })->implode("\n");
+        return sprintf(
+            '<style nonce="%s">%s</style>',
+            self::cspNonce(),
+            file_get_contents(self::DIST . 'styles.css'),
+        );
     }
 
     /**
@@ -53,9 +43,20 @@ class ExceptionRenderer extends Renderer
 
         return sprintf(
             '<script nonce="%s">%s</script>%s',
-            csp_nonce(),
+            self::cspNonce(),
             file_get_contents(self::DIST . 'scripts.js'),
             $viteJsAutoRefresh,
         );
+    }
+
+    private static function cspNonce(): string
+    {
+        $nonce = app('csp-nonce');
+
+        if (!is_string($nonce)) {
+            throw new LogicException('CSP nonce is not available');
+        }
+
+        return $nonce;
     }
 }

@@ -25,7 +25,6 @@ use SensitiveParameter;
 
 use function in_array;
 use function is_array;
-use function now;
 use function sprintf;
 use function str_replace;
 use function trans;
@@ -48,7 +47,7 @@ use function trans;
  * @method static Builder<static>|User whereUpdatedAt($value)
  * @method static Builder<static>|User withTrashed()
  * @method static Builder<static>|User withoutTrashed()
- * @property string $two_factor_secret
+ * @property string|null $two_factor_secret
  * @property string $email
  * @property string $password
  * @property string $id
@@ -124,7 +123,7 @@ class User extends Authenticatable implements LoggableUser
     }
 
     /**
-     * @return BelongsToMany<Role, $this>
+     * @return BelongsToMany<Role, $this, UserRole>
      */
     public function roles(): BelongsToMany
     {
@@ -165,9 +164,9 @@ class User extends Authenticatable implements LoggableUser
 
     public function markAsRegistered(): void
     {
-        $this->registered_at = now();
+        $this->registered_at = Carbon::now();
         $this->registration_token = null;
-        $this->two_factor_confirmed_at = now();
+        $this->two_factor_confirmed_at = Carbon::now();
 
         $this->save();
     }

@@ -137,6 +137,25 @@ class NewPasswordControllerTest extends TestCase
             ));
     }
 
+    public function testPasswordResetFailsForUserWithout2FASecret(): void
+    {
+        $this->user->forceFill(['two_factor_secret' => null])->save();
+
+        $response = $this->post('/reset-password', [
+            'token' => $this->token,
+            'email' => $this->user->email,
+            'password' => $this->validPassword,
+            'password_confirmation' => $this->validPassword,
+            'two_factor_code' => $this->validOtp,
+        ]);
+
+        $response->assertStatus(302)
+            ->assertSessionHas('flash_notification', new FlashNotification(
+                type: FlashNotificationTypeEnum::ERROR,
+                message: 'authentication.forgot_password.reset_error',
+            ));
+    }
+
     public function testPasswordResetFailsWithInvalid2FACode(): void
     {
         $response = $this->post('/reset-password', [

@@ -9,13 +9,14 @@ use App\Support\Environment;
 use Illuminate\Foundation\Vite;
 use Spatie\Csp\Directive;
 use Spatie\Csp\Keyword;
-use Spatie\Csp\Policies\Basic;
-use Spatie\Csp\Policies\Policy;
+use Spatie\Csp\Policy;
+use Spatie\Csp\Preset;
 use Spatie\Csp\Scheme;
+use Spatie\Csp\Value;
 
 use function is_file;
 
-class CspPolicy extends Basic
+class CspPolicy implements Preset
 {
     public function __construct(
         private readonly Environment $environment,
@@ -26,7 +27,7 @@ class CspPolicy extends Basic
     /**
      * @throws AppException
      */
-    public function configure(): Policy
+    public function configure(Policy $policy): void
     {
         $hosts = [Keyword::SELF];
 
@@ -36,31 +37,29 @@ class CspPolicy extends Basic
             $hosts[] = 'ws://127.0.0.1:5173';
         }
 
-        $cspPolicy = $this
-            ->addDirective(Directive::BASE, [Keyword::NONE])
-            ->addDirective(Directive::BLOCK_ALL_MIXED_CONTENT, [])
-            ->addDirective(Directive::CONNECT, [...$hosts, Scheme::DATA])
-            ->addDirective(Directive::DEFAULT, [...$hosts, Scheme::DATA])
-            ->addDirective(Directive::FONT, [...$hosts, Scheme::DATA])
-            ->addDirective(Directive::FORM_ACTION, $hosts)
-            ->addDirective(Directive::FRAME, $hosts)
-            ->addDirective(Directive::FRAME_ANCESTORS, $hosts)
-            ->addDirective(Directive::IMG, [...$hosts, Scheme::DATA, Scheme::BLOB])
-            ->addDirective(Directive::MEDIA, $hosts)
-            ->addDirective(Directive::OBJECT, [Keyword::NONE])
-            ->addDirective(
+        $policy
+            ->add(Directive::BASE, [Keyword::NONE])
+            ->add(Directive::BLOCK_ALL_MIXED_CONTENT, Value::NO_VALUE)
+            ->add(Directive::CONNECT, [...$hosts, Scheme::DATA])
+            ->add(Directive::DEFAULT, [...$hosts, Scheme::DATA])
+            ->add(Directive::FONT, [...$hosts, Scheme::DATA])
+            ->add(Directive::FORM_ACTION, $hosts)
+            ->add(Directive::FRAME, $hosts)
+            ->add(Directive::FRAME_ANCESTORS, $hosts)
+            ->add(Directive::IMG, [...$hosts, Scheme::DATA, Scheme::BLOB])
+            ->add(Directive::MEDIA, $hosts)
+            ->add(Directive::OBJECT, [Keyword::NONE])
+            ->add(
                 Directive::SCRIPT,
                 $this->environment->isDevelopmentOrTesting() ? [...$hosts, Keyword::UNSAFE_EVAL] : $hosts,
             )
-            ->addNonceForDirective(Directive::SCRIPT)
-            ->addDirective(Directive::STYLE, $hosts)
-            ->addNonceForDirective(Directive::STYLE)
-            ->addDirective(Directive::WORKER, $hosts);
+            ->addNonce(Directive::SCRIPT)
+            ->add(Directive::STYLE, $hosts)
+            ->addNonce(Directive::STYLE)
+            ->add(Directive::WORKER, $hosts);
 
         if (!$this->environment->isDevelopmentOrTesting()) {
-            $cspPolicy->addDirective(Directive::UPGRADE_INSECURE_REQUESTS, []);
+            $policy->add(Directive::UPGRADE_INSECURE_REQUESTS, Value::NO_VALUE);
         }
-
-        return $cspPolicy;
     }
 }

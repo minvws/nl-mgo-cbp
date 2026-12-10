@@ -1,196 +1,487 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Http\\\\Request\\:\\:\\$password\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\StatefulGuard\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Http\\Request\:\:\$password\.$#'
+			identifier: property.notFound
 			count: 3
 			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
 
 		-
-			message: "#^Call to an undefined method Illuminate\\\\Contracts\\\\Auth\\\\StatefulGuard\\:\\:getProvider\\(\\)\\.$#"
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Auth\\StatefulGuard\:\:getProvider\(\)\.$#'
+			identifier: method.notFound
 			count: 3
 			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
 
 		-
-			message: "#^Call to an undefined method Illuminate\\\\Contracts\\\\Auth\\\\Guard\\:\\:logout\\(\\)\\.$#"
+			message: '#^Cannot call method first\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Cannot call method getModel\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Cannot call method rehashPasswordIfRequired\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Cannot call method validateCredentials\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Cannot call static method where\(\) on mixed\.$#'
+			identifier: staticMethod.nonObject
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Parameter \#1 \$guard of class Illuminate\\Auth\\Events\\Failed constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function method_exists expects object\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Parameter \#2 \$user of method App\\Actions\\Fortify\\RedirectToTwoFactorAuthentication\:\:fireFailedEvent\(\) expects Illuminate\\Contracts\\Auth\\Authenticatable\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Actions/Fortify/RedirectToTwoFactorAuthentication.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\ListAuditCodesCommand\:\:discoverAuditableModelClassNames\(\) throws checked exception ReflectionException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Console/Commands/ListAuditCodesCommand.php
+
+		-
+			message: '#^Parameter \#1 \$auditCodeRows of method App\\Console\\Commands\\ListAuditCodesCommand\:\:writeMarkdownOutput\(\) expects array\<int, array\<string, string\>\>, array\<int, array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/ListAuditCodesCommand.php
+
+		-
+			message: '#^Binary operation "\." between ''  \- '' and array\<string\>\|string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/Console/Commands/UserAdminCreate.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:line\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/UserAdminCreate.php
+
+		-
+			message: '#^Method App\\Enums\\EventToAudit\:\:fromString\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Enums/EventToAudit.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Auth\\Guard\:\:logout\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/Auth/AuthenticatedSessionController.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Http\\\\Request\\:\\:\\$password\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Http\\Request\:\:\$password\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Auth/ConfirmablePasswordController.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\Auth\\\\ConfirmablePasswordController\\:\\:show\\(\\) should return Illuminate\\\\View\\\\View but returns Illuminate\\\\Contracts\\\\View\\\\View\\.$#"
+			message: '#^Method App\\Http\\Controllers\\Auth\\ConfirmablePasswordController\:\:show\(\) should return Illuminate\\View\\View but returns Illuminate\\Contracts\\View\\View\.$#'
+			identifier: return.type
 			count: 1
 			path: app/Http/Controllers/Auth/ConfirmablePasswordController.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\Auth\\\\NewPasswordController\\:\\:create\\(\\) should return Illuminate\\\\View\\\\View but returns Illuminate\\\\Contracts\\\\View\\\\View\\.$#"
+			message: '#^Method App\\Http\\Controllers\\Auth\\NewPasswordController\:\:create\(\) should return Illuminate\\View\\View but returns Illuminate\\Contracts\\View\\View\.$#'
+			identifier: return.type
 			count: 1
 			path: app/Http/Controllers/Auth/NewPasswordController.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\Auth\\\\PasswordResetLinkController\\:\\:create\\(\\) should return Illuminate\\\\View\\\\View but returns Illuminate\\\\Contracts\\\\View\\\\View\\.$#"
+			message: '#^Method App\\Http\\Controllers\\Auth\\PasswordResetLinkController\:\:create\(\) should return Illuminate\\View\\View but returns Illuminate\\Contracts\\View\\View\.$#'
+			identifier: return.type
 			count: 1
 			path: app/Http/Controllers/Auth/PasswordResetLinkController.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\Auth\\\\PasswordResetLinkController\\:\\:store\\(\\) has Illuminate\\\\Validation\\\\ValidationException in PHPDoc @throws tag but it's not thrown\\.$#"
-			count: 1
-			path: app/Http/Controllers/Auth/PasswordResetLinkController.php
-
-		-
-			message: "#^Call to an undefined method App\\\\Models\\\\User\\|Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\User\\>\\:\\:first\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Models\\User\|Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\User\>\:\:first\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/Auth/RegisteredUserController.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Models\\\\User\\|Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\User\\>\\:\\:firstOrFail\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Models\\User\|Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\User\>\:\:firstOrFail\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/Auth/RegisteredUserController.php
 
 		-
-			message: "#^Call to an undefined static method App\\\\Models\\\\RegistrationRequest\\:\\:create\\(\\)\\.$#"
+			message: '#^Call to function assert\(\) with true will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Controllers/Auth/RegisteredUserController.php
+
+		-
+			message: '#^Instanceof between App\\Models\\User and App\\Models\\User will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/Auth/RegisteredUserController.php
+
+		-
+			message: '#^Instanceof between Illuminate\\Pagination\\LengthAwarePaginator and Illuminate\\Pagination\\LengthAwarePaginator will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/ClientController.php
+
+		-
+			message: '#^Call to an undefined static method App\\Models\\RegistrationRequest\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
 			count: 1
 			path: app/Http/Controllers/RegistrationRequestController.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\UserController\\:\\:create\\(\\) has Illuminate\\\\Auth\\\\Access\\\\AuthorizationException in PHPDoc @throws tag but it's not thrown\\.$#"
+			message: '#^Parameter \$roles of method App\\Services\\UserService\:\:createUser\(\) expects array\<int, App\\Enums\\Role\>, array\<App\\Enums\\Role\> given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Http/Controllers/UserController.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\UserController\\:\\:delete\\(\\) has Illuminate\\\\Auth\\\\Access\\\\AuthorizationException in PHPDoc @throws tag but it's not thrown\\.$#"
+			message: '#^Call to function is_int\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
-			path: app/Http/Controllers/UserController.php
+			path: app/Http/Dtos/BaseDto.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\UserController\\:\\:doReset\\(\\) has Illuminate\\\\Auth\\\\Access\\\\AuthorizationException in PHPDoc @throws tag but it's not thrown\\.$#"
+			message: '#^Parameter \#1 \$data of method App\\Http\\Dtos\\BaseDto\:\:resolveValue\(\) expects array\<string, bool\|int\|object\|string\|null\>, array given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Http/Controllers/UserController.php
+			path: app/Http/Dtos/BaseDto.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\UserController\\:\\:edit\\(\\) has Illuminate\\\\Auth\\\\Access\\\\AuthorizationException in PHPDoc @throws tag but it's not thrown\\.$#"
+			message: '#^Method App\\Http\\Requests\\Client\\CreateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
 			count: 1
-			path: app/Http/Controllers/UserController.php
+			path: app/Http/Requests/Client/CreateRequest.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\UserController\\:\\:index\\(\\) has Illuminate\\\\Auth\\\\Access\\\\AuthorizationException in PHPDoc @throws tag but it's not thrown\\.$#"
+			message: '#^Method App\\Http\\Requests\\Client\\IndexRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
 			count: 1
-			path: app/Http/Controllers/UserController.php
+			path: app/Http/Requests/Client/IndexRequest.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\UserController\\:\\:remove\\(\\) has Illuminate\\\\Auth\\\\Access\\\\AuthorizationException in PHPDoc @throws tag but it's not thrown\\.$#"
+			message: '#^Method App\\Http\\Requests\\Client\\UpdateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
 			count: 1
-			path: app/Http/Controllers/UserController.php
+			path: app/Http/Requests/Client/UpdateRequest.php
 
 		-
-			message: "#^Method App\\\\Http\\\\Controllers\\\\UserController\\:\\:reset\\(\\) has Illuminate\\\\Auth\\\\Access\\\\AuthorizationException in PHPDoc @throws tag but it's not thrown\\.$#"
+			message: '#^Method App\\Http\\Requests\\Organisation\\CreateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
 			count: 1
-			path: app/Http/Controllers/UserController.php
+			path: app/Http/Requests/Organisation/CreateRequest.php
 
 		-
-			message: "#^PHPDoc tag @mixin contains unknown class Eloquent\\.$#"
+			message: '#^Method App\\Http\\Requests\\Organisation\\UpdateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/Organisation/UpdateRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\PasswordUpdateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/PasswordUpdateRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\Profile\\TwoFactorResetRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/Profile/TwoFactorResetRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\Profile\\UpdateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/Profile/UpdateRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\RegistrationRequest\\CreateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/RegistrationRequest/CreateRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\User\\CreateNewPasswordRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/User/CreateNewPasswordRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\User\\CreateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/User/CreateRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\User\\FilterRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/User/FilterRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\User\\RegisterRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/User/RegisterRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\User\\StorePasswordRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/User/StorePasswordRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\User\\StorePasswordResetLinkRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/User/StorePasswordResetLinkRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\User\\UpdateRequest\:\:getValidatedDto\(\) throws checked exception Illuminate\\Validation\\ValidationException but it''s missing from the PHPDoc @throws tag\.$#'
+			identifier: missingType.checkedException
+			count: 1
+			path: app/Http/Requests/User/UpdateRequest.php
+
+		-
+			message: '#^Call to function is_subclass_of\(\) with class\-string\<static\(App\\Models\\Client\)\> and ''Illuminate\\\\Database\\\\Eloquent\\\\Model'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
 			path: app/Models/Client.php
 
 		-
-			message: "#^PHPDoc tag @mixin contains unknown class Eloquent\\.$#"
+			message: '#^Method App\\Models\\Client\:\:getEventsToAudit\(\) should return array\<int, App\\Enums\\EventToAudit\> but returns array\<App\\Enums\\EventToAudit\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Client.php
+
+		-
+			message: '#^PHPDoc tag @mixin contains unknown class Eloquent\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Models/Client.php
+
+		-
+			message: '#^Property App\\Models\\Client\:\:\$eventsToAudit \(array\<App\\Enums\\EventToAudit\>\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: app/Models/Client.php
+
+		-
+			message: '#^Call to function is_subclass_of\(\) with class\-string\<static\(App\\Models\\Organisation\)\> and ''Illuminate\\\\Database\\\\Eloquent\\\\Model'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
 			path: app/Models/Organisation.php
 
 		-
-			message: "#^PHPDoc tag @mixin contains unknown class Eloquent\\.$#"
+			message: '#^Method App\\Models\\Organisation\:\:getEventsToAudit\(\) should return array\<int, App\\Enums\\EventToAudit\> but returns array\<App\\Enums\\EventToAudit\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Organisation.php
+
+		-
+			message: '#^PHPDoc tag @mixin contains unknown class Eloquent\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Models/Organisation.php
+
+		-
+			message: '#^Property App\\Models\\Organisation\:\:\$eventsToAudit \(array\<App\\Enums\\EventToAudit\>\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: app/Models/Organisation.php
+
+		-
+			message: '#^PHPDoc tag @mixin contains unknown class Eloquent\.$#'
+			identifier: class.notFound
 			count: 1
 			path: app/Models/RegistrationRequest.php
 
 		-
-			message: "#^PHPDoc tag @mixin contains unknown class Eloquent\\.$#"
+			message: '#^PHPDoc tag @mixin contains unknown class Eloquent\.$#'
+			identifier: class.notFound
 			count: 1
 			path: app/Models/Role.php
 
 		-
-			message: "#^PHPDoc tag @mixin contains unknown class Eloquent\\.$#"
+			message: '#^PHPDoc tag @mixin contains unknown class Eloquent\.$#'
+			identifier: class.notFound
 			count: 1
 			path: app/Models/User.php
 
 		-
-			message: "#^PHPDoc tag @mixin contains unknown class Eloquent\\.$#"
+			message: '#^PHPDoc tag @mixin contains unknown class Eloquent\.$#'
+			identifier: class.notFound
 			count: 1
 			path: app/Models/UserRole.php
 
 		-
-			message: "#^Parameter \\#1 \\$greeting of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:greeting\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$greeting of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:greeting\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserPasswordReset.php
 
 		-
-			message: "#^Parameter \\#1 \\$subject of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:subject\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$subject of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:subject\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserPasswordReset.php
 
 		-
-			message: "#^Parameter \\#1 \\$text of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:action\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$text of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:action\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserPasswordReset.php
 
 		-
-			message: "#^Parameter \\#1 \\$greeting of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:greeting\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$greeting of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:greeting\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserRegistered.php
 
 		-
-			message: "#^Parameter \\#1 \\$subject of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:subject\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$subject of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:subject\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserRegistered.php
 
 		-
-			message: "#^Parameter \\#1 \\$text of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:action\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$text of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:action\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserRegistered.php
 
 		-
-			message: "#^Parameter \\#1 \\$greeting of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:greeting\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$greeting of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:greeting\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserReset.php
 
 		-
-			message: "#^Parameter \\#1 \\$subject of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:subject\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$subject of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:subject\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserReset.php
 
 		-
-			message: "#^Parameter \\#1 \\$text of method Illuminate\\\\Notifications\\\\Messages\\\\SimpleMessage\\:\\:action\\(\\) expects string, array\\|string given\\.$#"
+			message: '#^Parameter \#1 \$text of method Illuminate\\Notifications\\Messages\\SimpleMessage\:\:action\(\) expects string, array\|string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Notifications/Auth/UserReset.php
 
 		-
-			message: "#^Method App\\\\Services\\\\UserService\\:\\:updateUser\\(\\) throws checked exception ValueError but it's missing from the PHPDoc @throws tag\\.$#"
+			message: '#^Cannot access property \$id on mixed\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Binary operation "\." between ''auth\.passwords\.'' and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
 			count: 1
 			path: app/Services/UserService.php
 
 		-
-			message: "#^Method App\\\\View\\\\Components\\\\AppLayout\\:\\:render\\(\\) should return Illuminate\\\\View\\\\View but returns Illuminate\\\\Contracts\\\\View\\\\View\\.$#"
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/Audit/ModelAuditLogger.php
+
+		-
+			message: '#^Method App\\Support\\Config\:\:array\(\) should return array\<int, mixed\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/Config.php
+
+		-
+			message: '#^Method App\\View\\Components\\AppLayout\:\:render\(\) should return Illuminate\\View\\View but returns Illuminate\\Contracts\\View\\View\.$#'
+			identifier: return.type
 			count: 1
 			path: app/View/Components/AppLayout.php
 
 		-
-			message: "#^Method App\\\\View\\\\Components\\\\Flash\\:\\:getAriaLabel\\(\\) should return string but returns array\\|string\\.$#"
+			message: '#^Method App\\View\\Components\\Flash\:\:getAriaLabel\(\) should return string but returns array\|string\.$#'
+			identifier: return.type
 			count: 1
 			path: app/View/Components/Flash.php
 
 		-
-			message: "#^Method App\\\\View\\\\Components\\\\Flash\\:\\:getHeader\\(\\) should return string but returns array\\|string\\.$#"
+			message: '#^Method App\\View\\Components\\Flash\:\:getHeader\(\) should return string but returns array\|string\.$#'
+			identifier: return.type
 			count: 1
 			path: app/View/Components/Flash.php
 
 		-
-			message: "#^Method App\\\\View\\\\Components\\\\GuestLayout\\:\\:render\\(\\) should return Illuminate\\\\View\\\\View but returns Illuminate\\\\Contracts\\\\View\\\\View\\.$#"
+			message: '#^Method App\\View\\Components\\GuestLayout\:\:render\(\) should return Illuminate\\View\\View but returns Illuminate\\Contracts\\View\\View\.$#'
+			identifier: return.type
 			count: 1
 			path: app/View/Components/GuestLayout.php
 
 		-
-			message: "#^Variable \\$level might not be defined\\.$#"
+			message: '#^Binary operation "\." between mixed and ''/storage'' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: config/filesystems.php
+
+		-
+			message: '#^Binary operation "\." between ''tls\://'' and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: config/logging.php
+
+		-
+			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: config/logging.php
+
+		-
+			message: '#^Variable \$level might not be defined\.$#'
+			identifier: variable.undefined
 			count: 1
 			path: resources/views/vendor/notifications/email.blade.php
+
+		-
+			message: '#^Binary operation "\." between ''throttle\:'' and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: routes/web.php

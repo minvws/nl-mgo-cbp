@@ -1,5 +1,5 @@
 @push('styles')
-<style nonce="{{ csp_nonce() }}">
+<style nonce="{{ app('csp-nonce') }}">
     .repeater-form-field {
         border: 1px solid #ccc;
         padding: 10px;
@@ -25,7 +25,7 @@
 </div>
 
 @push('scripts')
-<script nonce="{{ csp_nonce() }}">
+<script nonce="{{ app('csp-nonce') }}">
     document.addEventListener('DOMContentLoaded', function() {
         const repeaterContainer = document.querySelector('.repeater-container');
         const addButton = document.querySelector('.repeater-add');

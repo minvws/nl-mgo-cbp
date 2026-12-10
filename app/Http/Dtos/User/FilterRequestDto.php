@@ -10,5 +10,7 @@ readonly class FilterRequestDto extends BaseDto
 {
     public ?string $filter;
     public string $sort;
+
+    /** @var 'asc'|'desc' enforced by FilterRequest validation */
     public string $direction;
 }

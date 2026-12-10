@@ -27,7 +27,7 @@
                 <li class="nav-item">
                     <x-nav-link class="avatar" :href="route('profile.edit')">
                         <span class="visually-hidden">{{ __('profile.profile_of') }}: </span>
-                        <span aria-hidden="true">{{ Str::initials(Auth::user()->name)  }}</span>
+                        <span aria-hidden="true">{{ Str::nameInitials(Auth::user()->name)  }}</span>
                         <span class="visually-hidden">{{ Auth::user()->name }}</span>
                     </x-nav-link>
                 </li>

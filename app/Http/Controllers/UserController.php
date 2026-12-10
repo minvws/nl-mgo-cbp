@@ -34,7 +34,7 @@ use function redirect;
 use function view;
 
 /**
- * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+ * @SuppressWarnings("PHPMD.TooManyPublicMethods")
  */
 class UserController extends Controller
 {

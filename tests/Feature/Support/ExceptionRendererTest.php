@@ -6,6 +6,7 @@ namespace Tests\Feature\Support;
 
 use App\Support\ExceptionRenderer;
 use Illuminate\Foundation\Vite;
+use LogicException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -19,6 +20,17 @@ class ExceptionRendererTest extends TestCase
         $css = ExceptionRenderer::css();
 
         $this->assertStringContainsString('<style nonce="', $css);
+    }
+
+    #[Test]
+    public function testCssThrowsWhenCspNonceIsNotAvailable(): void
+    {
+        $this->app->instance('csp-nonce', false);
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('CSP nonce is not available');
+
+        ExceptionRenderer::css();
     }
 
     #[Test]

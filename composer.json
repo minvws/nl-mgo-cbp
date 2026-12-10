@@ -10,22 +10,21 @@
     "require": {
         "php": "^8.3",
         "laravel/fortify": "^1.21",
-        "laravel/framework": "^11.9",
-        "laravel/tinker": "^2.9",
-        "minvws/laravel-logging": "^3.1",
+        "laravel/framework": "^13.42",
+        "laravel/tinker": "^3.1",
+        "minvws/laravel-logging": "^4.0",
         "secondnetwork/blade-tabler-icons": "^3.31",
-        "spatie/laravel-csp": "^2.10"
+        "spatie/laravel-csp": "^3.31"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.13",
+        "barryvdh/laravel-debugbar": "^4.4",
         "barryvdh/laravel-ide-helper": "^3.1",
         "brianium/paratest": "^7.8",
         "fakerphp/faker": "^1.23",
-        "jorijn/laravel-security-checker": "^2.5",
         "laravel/breeze": "^2.1",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.57",
-        "minvws/laravel-sql-exporter": "^1.1",
+        "minvws/laravel-sql-exporter": "dev-main#5f7176dcb564249f55870809014ccb755c575cad",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.0",
         "phpmd/phpmd": "^2.15",
@@ -98,7 +97,9 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "nuwber/rabbitevents"
+            ]
         }
     },
     "config": {

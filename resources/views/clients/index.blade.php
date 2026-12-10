@@ -113,7 +113,7 @@
     </section>
 
     @push('scripts')
-    <script nonce="{{ csp_nonce() }}">
+    <script nonce="{{ app('csp-nonce') }}">
         document.getElementById('active').addEventListener('change', function() {
             document.getElementById('client-filter-form').submit();
         });

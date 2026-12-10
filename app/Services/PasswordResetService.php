@@ -55,9 +55,10 @@ class PasswordResetService
      */
     private function verify2FACode(User $user, string $code): void
     {
-        $secret = decrypt($user->two_factor_secret);
+        // Check for a secret before decrypting: decrypt(null) throws instead of failing validation
+        $secret = empty($user->two_factor_secret) ? null : decrypt($user->two_factor_secret);
 
-        if (!is_string($secret) || empty($user->two_factor_secret) || !$this->provider->verify($secret, $code)) {
+        if (!is_string($secret) || !$this->provider->verify($secret, $code)) {
             throw ValidationException::withMessages([
                 'two_factor_code' => [
                     I18n::trans('authentication.forgot_password.reset_error'),

@@ -9,6 +9,7 @@ use App\Support\Environment;
 use Illuminate\Foundation\Vite;
 use Mockery\MockInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Spatie\Csp\Policy;
 use Tests\Helpers\ConfigHelper;
 use Tests\TestCase;
 
@@ -75,11 +76,12 @@ class CspPolicyTest extends TestCase
             ->andReturn(config_path('csp.php')); // return path to some "random" file to satisfy is_file()
 
         $cspPolicy = new CspPolicy($environment, $vite);
-        $policy = $cspPolicy->configure();
+        $policy = new Policy();
+        $cspPolicy->configure($policy);
 
-        $this->assertStringContainsString('http://127.0.0.1:5173', $policy->__toString());
-        $this->assertStringContainsString('ws://127.0.0.1:5173', $policy->__toString());
-        $this->assertStringNotContainsString('upgrade-insecure-requests', $policy->__toString());
+        $this->assertStringContainsString('http://127.0.0.1:5173', $policy->getContents());
+        $this->assertStringContainsString('ws://127.0.0.1:5173', $policy->getContents());
+        $this->assertStringNotContainsString('upgrade-insecure-requests', $policy->getContents());
     }
 
     public function testCspHeadersForProduction(): void
@@ -94,10 +96,11 @@ class CspPolicyTest extends TestCase
         $vite = $this->mock(Vite::class);
 
         $cspPolicy = new CspPolicy($environment, $vite);
-        $policy = $cspPolicy->configure();
+        $policy = new Policy();
+        $cspPolicy->configure($policy);
 
-        $this->assertStringNotContainsString('http://127.0.0.1:5173', $policy->__toString());
-        $this->assertStringNotContainsString('ws://127.0.0.1:5173', $policy->__toString());
-        $this->assertStringContainsString('upgrade-insecure-requests', $policy->__toString());
+        $this->assertStringNotContainsString('http://127.0.0.1:5173', $policy->getContents());
+        $this->assertStringNotContainsString('ws://127.0.0.1:5173', $policy->getContents());
+        $this->assertStringContainsString('upgrade-insecure-requests', $policy->getContents());
     }
 }

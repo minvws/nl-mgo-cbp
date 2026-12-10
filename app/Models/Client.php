@@ -33,7 +33,7 @@ use Illuminate\Support\Carbon;
  * @property string $id
  * @property string $organisation_id
  * @property string $fqdn
- * @property array $redirect_uris
+ * @property list<string> $redirect_uris
  * @property string|null $client_secret
  * @property TokenEndpointAuthMethod $token_endpoint_auth_method
  * @property bool $active

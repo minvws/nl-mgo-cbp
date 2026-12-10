@@ -178,9 +178,8 @@ class UserAdminCreateCommandTest extends TestCase
         $this->app->instance('env', 'production');
 
         try {
-            $this->artisan('user:create-admin --registered')
-                ->expectsQuestion('What is the email?', $email)
-                ->expectsQuestion('What is the name?', $name)
+            // Pass arguments directly: with env=production, runningUnitTests() is false so prompts are non-interactive
+            $this->artisan('user:create-admin', ['email' => $email, 'name' => $name, '--registered' => true])
                 ->expectsOutput('The --registered option is only allowed in non-production environments.')
                 ->assertFailed();
         } finally {

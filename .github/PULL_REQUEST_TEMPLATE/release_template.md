@@ -8,6 +8,7 @@ Provide a brief description of the release.
 
 - [ ] A new [GitHub release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release) has been created, including verified release notes.
 - [ ] Verify the ticket status of all included pull requests.
+- [ ] All open Dependabot pull requests for security patches have been merged.
 - [ ] All checks are passing in CI.
 - [ ] Feature flags have been reviewed.
 - [ ] `HOSTING_CHANGELOG.md` has been updated.

@@ -91,6 +91,16 @@ class IsAuditedTest extends TestCase
         $this->assertSame([], $model->getDirtyAuditedEncrypted());
     }
 
+    public function testAuditedAttributesThrowsWhenFieldListContainsNonStrings(): void
+    {
+        $model = new SampleAuditableModel();
+        $model->audited = ['name', 123];
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Tests\Unit\Support\Audit\Stubs\SampleAuditableModel: $audited must be a list of attribute names.');
+        $model->getAuditedAttributes();
+    }
+
     public function testDefaultEventsToAuditIsReturned(): void
     {
         $model = new DefaultEventsAuditableModel();

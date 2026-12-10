@@ -13,8 +13,8 @@
         "@minvws/manon-themes": "beta"
     },
     "devDependencies": {
-        "laravel-vite-plugin": "^1.0",
+        "laravel-vite-plugin": "^3.1",
         "sass": "^1.80",
-        "vite": "^6.4"
+        "vite": "^8.1"
     }
 }

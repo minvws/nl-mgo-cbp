@@ -7,16 +7,18 @@ use App\Http\CspPolicy;
 
 return [
     /*
-     * A policy will determine which CSP headers will be set. A valid CSP policy is
-     * any class that extends `Spatie\Csp\Policies\Policy`
+     * Presets will determine which CSP headers will be set. A valid CSP preset is
+     * any class that implements `Spatie\Csp\Preset`
      */
-    'policy' => CspPolicy::class,
+    'presets' => [
+        CspPolicy::class,
+    ],
 
     /*
-     * This policy which will be put in report only mode. This is great for testing out
+     * These presets will be put in report only mode. This is great for testing out
      * a new policy or changes to existing csp policy without breaking anything.
      */
-    'report_only_policy' => '',
+    'report_only_presets' => [],
 
     /*
      * All violations against the policy will be reported to this url.
@@ -30,6 +32,12 @@ return [
      * Headers will only be added if this setting is set to true.
      */
     'enabled' => env('CSP_ENABLED', true),
+
+    /*
+     * Keep CSP headers while Vite is hot reloading (laravel-csp v3 defaults to false).
+     * CspPolicy explicitly allows the Vite dev server, so we want the policy active in dev too.
+     */
+    'enabled_while_hot_reloading' => env('CSP_ENABLED_WHILE_HOT_RELOADING', true),
 
     /*
      * The class responsible for generating the nonces used in inline tags and headers.

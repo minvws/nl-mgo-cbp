@@ -14,11 +14,15 @@ use LogicException;
 
 use function app;
 use function array_fill_keys;
+use function array_filter;
 use function array_flip;
 use function array_intersect_key;
 use function array_keys;
 use function class_basename;
+use function count;
 use function in_array;
+use function is_array;
+use function is_string;
 use function is_subclass_of;
 use function sprintf;
 
@@ -158,11 +162,9 @@ trait IsAudited
      */
     public function getPrefix(): string
     {
-        if (!isset($this->prefix) || $this->prefix === null) {
-            return Str::lower(class_basename($this));
-        }
+        $prefix = $this->prefix ?? null;
 
-        return $this->prefix;
+        return is_string($prefix) ? $prefix : Str::lower(class_basename($this));
     }
 
     /**
@@ -207,9 +209,16 @@ trait IsAudited
     {
         $this->ensureFieldExists($field);
 
+        $fields = $this->$field;
+        $attributeNames = is_array($fields) ? array_filter($fields, is_string(...)) : [];
+
+        if (!is_array($fields) || count($attributeNames) !== count($fields)) {
+            throw new LogicException(sprintf('%s: $%s must be a list of attribute names.', static::class, $field));
+        }
+
         return array_intersect_key(
             $this->getAttributes(),
-            array_fill_keys($this->$field, true),
+            array_fill_keys($attributeNames, true),
         );
     }
 }

@@ -14,13 +14,13 @@ use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Log\Logger;
+use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use TypeError;
 use Webmozart\Assert\Assert;
 
 use function decrypt;
 use function encrypt;
-use function now;
 use function redirect;
 use function request;
 use function view;
@@ -90,7 +90,7 @@ class TwoFactorAuthenticationController extends Controller
 
         //Explicitly set the secret key to prevent allowing it in mass assignments
         $user->two_factor_secret = $encryptedSecret;
-        $user->two_factor_confirmed_at = now();
+        $user->two_factor_confirmed_at = Carbon::now();
         $user->save();
 
         Auth::logout();

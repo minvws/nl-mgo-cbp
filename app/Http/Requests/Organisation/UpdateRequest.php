@@ -6,13 +6,15 @@ namespace App\Http\Requests\Organisation;
 
 use App\Http\Dtos\Organisation\UpdateRequestDto;
 use App\Http\Requests\TypedRequest;
+use App\Models\Organisation;
 use TypeError;
 
 class UpdateRequest extends TypedRequest
 {
     public function rules(): array
     {
-        $organisationId = $this->route('organisation')?->id ?? '';
+        $organisation = $this->route('organisation');
+        $organisationId = $organisation instanceof Organisation ? $organisation->id : '';
 
         return [
             'name' => [

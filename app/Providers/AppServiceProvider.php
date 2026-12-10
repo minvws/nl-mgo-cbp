@@ -14,8 +14,6 @@ use App\Services\ClientSecret\UuidClientSecretGenerator;
 use App\Support\Audit\ModelAuditLogger;
 use App\Support\ExceptionRenderer;
 use App\Support\Str\Initials;
-use Barryvdh\Debugbar\Facades\Debugbar;
-use Barryvdh\Debugbar\LaravelDebugbar;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Foundation\Application;
@@ -34,10 +32,7 @@ use Illuminate\Support\Stringable;
 use Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer;
 use Throwable;
 
-use function app;
-use function class_exists;
 use function config;
-use function csp_nonce;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -56,8 +51,8 @@ class AppServiceProvider extends ServiceProvider
          */
         $initials = $this->app->make(Initials::class);
 
-        Str::macro('initials', $initials());
-        Stringable::macro('initials', $initials());
+        Str::macro('nameInitials', $initials());
+        Stringable::macro('nameInitials', $initials());
 
         Vite::useCspNonce();
 
@@ -103,18 +98,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(User::class, UserPolicy::class);
 
         Paginator::defaultView('pagination.default');
-
-        // @codeCoverageIgnoreStart
-        // This bit of code is only used in local environment so it's not necessary to test it
-        // Set CSP nonce for Laravel Debugbar during development
-        if (class_exists(Debugbar::class) && $this->app->environment('local') === true && app()->bound('debugbar')) {
-            /**
-             * @var LaravelDebugbar $debugBar
-             */
-            $debugBar = $this->app->make('debugbar');
-            $debugBar->getJavascriptRenderer()->setCspNonce(csp_nonce());
-        }
-        // @codeCoverageIgnoreEnd
 
         if ($this->app->environment(['local', 'testing']) && config('app.skip_authentication')) {
             $email = config('app.skip_authentication_email');

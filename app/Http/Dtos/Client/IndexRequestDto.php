@@ -10,6 +10,8 @@ readonly class IndexRequestDto extends BaseDto
 {
     public ?string $search;
     public string $sort;
+
+    /** @var 'asc'|'desc' enforced by IndexRequest validation */
     public string $direction;
     public ?bool $active;
 }
